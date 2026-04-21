@@ -1,4 +1,4 @@
-import type { HealthResponse } from "../../../../../../shared/src/health/types.js";
+import type { HealthResponse } from "../../../../../../shared/src/health/index.js";
 
 export interface GetHealthUseCase {
   execute(): HealthResponse;
