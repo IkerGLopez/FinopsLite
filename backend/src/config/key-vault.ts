@@ -1,3 +1,6 @@
+import { ManagedIdentityCredential } from "@azure/identity";
+import { SecretClient } from "@azure/keyvault-secrets";
+
 import type { AzureKeyVaultConfig } from "./types.js";
 
 export interface KeyVaultSecretProvider {
@@ -16,16 +19,24 @@ class EnvironmentKeyVaultSecretProvider implements KeyVaultSecretProvider {
   }
 }
 
+class AzureManagedIdentityKeyVaultSecretProvider implements KeyVaultSecretProvider {
+  private readonly client: SecretClient;
+
+  public constructor(keyVaultUrl: string) {
+    this.client = new SecretClient(keyVaultUrl, new ManagedIdentityCredential());
+  }
+
+  public async getSecret(secretName: string): Promise<string | undefined> {
+    const secret = await this.client.getSecret(secretName);
+    return secret.value;
+  }
+}
+
 export const createKeyVaultSecretProvider = (
   keyVaultConfig: AzureKeyVaultConfig
 ): KeyVaultSecretProvider => {
-  if (keyVaultConfig.url) {
-    return {
-      async getSecret(secretName: string): Promise<string | undefined> {
-        void secretName;
-        return undefined;
-      }
-    };
+  if (keyVaultConfig.url && keyVaultConfig.useManagedIdentity) {
+    return new AzureManagedIdentityKeyVaultSecretProvider(keyVaultConfig.url);
   }
 
   return new EnvironmentKeyVaultSecretProvider(keyVaultConfig.secretPrefix);

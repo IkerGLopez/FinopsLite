@@ -2,7 +2,7 @@ export interface DatabaseConfig {
   host: string;
   port: number;
   user: string;
-  password: string;
+  password?: string;
   database: string;
   ssl: boolean;
 }
@@ -18,4 +18,8 @@ export interface AppConfig {
   port: number;
   database: DatabaseConfig;
   azureKeyVault: AzureKeyVaultConfig;
+  observability: {
+    applicationInsightsConnectionString?: string;
+    samplingPercentage: number;
+  };
 }

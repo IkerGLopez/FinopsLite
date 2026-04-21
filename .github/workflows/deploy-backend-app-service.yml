@@ -1,0 +1,58 @@
+name: Deploy Backend to App Service
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - "shared/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-backend-app-service.yml"
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate backend (lint + typecheck)
+        run: pnpm --filter @finopslite/backend lint && pnpm --filter @finopslite/backend typecheck
+
+      - name: Build backend artifact
+        run: pnpm pack
+        working-directory: backend
+
+      - name: Resolve packed artifact name
+        id: pack
+        run: |
+          PACKAGE_FILE=$(ls *.tgz)
+          echo "file=$PACKAGE_FILE" >> "$GITHUB_OUTPUT"
+        working-directory: backend
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ secrets.AZURE_APP_SERVICE_NAME }} # placeholder: api-finopslite
+          package: backend/${{ steps.pack.outputs.file }}

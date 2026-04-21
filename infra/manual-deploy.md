@@ -98,7 +98,24 @@ az webapp config appsettings set \
   --name "$APP_NAME" \
   --settings \
     "NODE_ENV=production" \
-    "KEY_VAULT_NAME=$KV_NAME"
+    "DB_HOST=${PG_NAME}.postgres.database.azure.com" \
+    "DB_PORT=5432" \
+    "DB_USER=${PG_ADMIN_USER}" \
+    "DB_NAME=finopslite" \
+    "DB_SSL=true" \
+    "AZURE_KEY_VAULT_URL=https://${KV_NAME}.vault.azure.net/" \
+    "AZURE_KEY_VAULT_SECRET_PREFIX=finopslite" \
+    "AZURE_USE_MANAGED_IDENTITY=true" \
+    "APPLICATIONINSIGHTS_CONNECTION_STRING=<APPINSIGHTS_CONNECTION_STRING>" \
+    "APPINSIGHTS_SAMPLING_PERCENTAGE=50"
+
+# Asignar identidad administrada al App Service y permisos de lectura sobre secretos
+APP_PRINCIPAL_ID=$(az webapp identity assign --resource-group "$RG" --name "$APP_NAME" --query principalId -o tsv)
+az role assignment create \
+  --assignee-object-id "$APP_PRINCIPAL_ID" \
+  --assignee-principal-type ServicePrincipal \
+  --role "Key Vault Secrets User" \
+  --scope "/subscriptions/$(az account show --query id -o tsv)/resourceGroups/${RG}/providers/Microsoft.KeyVault/vaults/${KV_NAME}"
 ```
 
 Deploy por zip (manual y simple):

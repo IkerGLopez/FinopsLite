@@ -6,7 +6,7 @@ const envSchema = z.object({
   DB_HOST: z.string().min(1),
   DB_PORT: z.coerce.number().int().min(1).max(65535).default(5432),
   DB_USER: z.string().min(1),
-  DB_PASSWORD: z.string().min(1),
+  DB_PASSWORD: z.string().min(1).optional(),
   DB_NAME: z.string().min(1),
   DB_SSL: z
     .enum(["true", "false"])
@@ -17,7 +17,9 @@ const envSchema = z.object({
   AZURE_USE_MANAGED_IDENTITY: z
     .enum(["true", "false"])
     .default("false")
-    .transform((value) => value === "true")
+    .transform((value) => value === "true"),
+  APPLICATIONINSIGHTS_CONNECTION_STRING: z.string().min(1).optional(),
+  APPINSIGHTS_SAMPLING_PERCENTAGE: z.coerce.number().min(0).max(100).default(100)
 });
 
 export type ParsedEnv = z.infer<typeof envSchema>;
