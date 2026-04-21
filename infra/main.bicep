@@ -2,6 +2,10 @@ targetScope = 'subscription'
 
 param location string = 'spaincentral'
 param resourceGroupName string = 'rg-finopslite-prod'
+@allowed([
+  1
+])
+param appServicePlanCapacity int = 1
 
 resource rg 'Microsoft.Resources/resourceGroups@2022-09-01' = {
   name: resourceGroupName
@@ -24,7 +28,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = {
   sku: {
     name: 'B1'
     tier: 'Basic'
-    capacity: 1
+    capacity: appServicePlanCapacity
   }
   properties: {
     perSiteScaling: false
