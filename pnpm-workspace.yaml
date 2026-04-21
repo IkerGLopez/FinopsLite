@@ -1,0 +1,9 @@
+minimumReleaseAge: 1440
+
+minimumReleaseAgeExclude:
+  # - poné acá el nombre del paquete a excluir
+
+packages:
+  - "frontend"
+  - "backend"
+  - "shared"

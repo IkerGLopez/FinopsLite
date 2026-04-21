@@ -1,0 +1,7 @@
+{
+  "name": "@finopslite/root",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --filter ./frontend --filter ./backend run dev"
+  }
+}

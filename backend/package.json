@@ -1,0 +1,25 @@
+{
+  "name": "@finopslite/backend",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "tsc --noEmit --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "4.19.2",
+    "pg": "8.11.5",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.0.0",
+    "@types/express": "4.17.21",
+    "@types/node": "20.11.30",
+    "@types/pg": "8.11.6",
+    "eslint": "9.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.0.0"
+  }
+}
