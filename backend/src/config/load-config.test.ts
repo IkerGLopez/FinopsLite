@@ -48,7 +48,8 @@ describe("loadConfig", () => {
   });
 
   it("throws when required env is missing", () => {
-    const { DB_HOST: _, ...source } = validEnv;
+    const { DB_HOST, ...source } = validEnv;
+    void DB_HOST;
 
     expect(() => loadConfig(source)).toThrow();
   });

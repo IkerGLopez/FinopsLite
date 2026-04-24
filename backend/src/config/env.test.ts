@@ -45,7 +45,8 @@ describe("parseEnv", () => {
   });
 
   it("throws when DB_HOST is missing", () => {
-    const { DB_HOST: _, ...source } = validEnv;
+    const { DB_HOST, ...source } = validEnv;
+    void DB_HOST;
 
     expect(() => parseEnv(source)).toThrow(
       "Invalid backend environment configuration"
@@ -53,7 +54,8 @@ describe("parseEnv", () => {
   });
 
   it("throws when DB_USER is missing", () => {
-    const { DB_USER: _, ...source } = validEnv;
+    const { DB_USER, ...source } = validEnv;
+    void DB_USER;
 
     expect(() => parseEnv(source)).toThrow(
       "Invalid backend environment configuration"
@@ -61,7 +63,8 @@ describe("parseEnv", () => {
   });
 
   it("throws when DB_NAME is missing", () => {
-    const { DB_NAME: _, ...source } = validEnv;
+    const { DB_NAME, ...source } = validEnv;
+    void DB_NAME;
 
     expect(() => parseEnv(source)).toThrow(
       "Invalid backend environment configuration"
