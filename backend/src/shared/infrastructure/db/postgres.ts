@@ -1,9 +1,13 @@
-import { Pool } from "pg";
+import pg from "pg";
+
+import type { Pool } from "pg";
 
 import type { DatabaseConfig } from "../../../config/types.js";
 
 export const createPostgresPool = (config: DatabaseConfig): Pool => {
-  return new Pool({
+  const { Pool: PgPool } = pg;
+
+  return new PgPool({
     host: config.host,
     port: config.port,
     user: config.user,

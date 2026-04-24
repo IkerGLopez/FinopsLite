@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.0",
   "scripts": {
-    "dev": "tsc --noEmit --watch",
+    "dev": "tsx watch src/server/index.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -24,6 +24,7 @@
     "@types/node": "20.11.30",
     "@types/pg": "8.11.6",
     "eslint": "9.0.0",
+    "tsx": "4.19.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.0.0",
     "vitest": "3.1.1"
